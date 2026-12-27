@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F5F1E9;
+  --color-ivory-deep: #E9E1D4;
+  --color-forest: #263D32;
+  --color-forest-deep: #1D3027;
+  --color-terracotta: #A65E43;
+  --color-sandstone: #D2BFA4;
+  --color-ink: #252820;
+  --color-charcoal: #21221D;
+  --color-muted: #77766C;
+
+  --font-display: "Italiana", "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --bg-primary: #F5F1E9;
+  --bg-secondary: #E9E1D4;
+  --accent-forest: #263D32;
+  --accent-terracotta: #A65E43;
+  --accent-sandstone: #D2BFA4;
+  --text-dark: #252820;
+  --text-muted: #77766C;
+  --text-light: #F5F1E9;
+  --rule-hairline: rgba(37, 40, 32, 0.22);
+  --rule-light: rgba(245, 241, 233, 0.26);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-dark);
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #263D32;
+    color: #F5F1E9;
+  }
+}
+
+/* Signature Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-serif-ed {
+  font-family: var(--font-serif);
+}
+.font-sans-ed {
+  font-family: var(--font-sans);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* Subtle film grain overlay across the cream paper canvas */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Infinite Seamless Editorial Marquee */
+@keyframes marquee-slide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-slide 34s linear infinite;
+}
+
+.marquee-track-slow {
+  animation-duration: 42s;
+}
+
+/* Circular editorial action button (signature Kim Gordon motif) */
+.circle-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 118px;
+  height: 118px;
+  border-radius: 9999px;
+  border: 1px solid var(--text-dark);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: center;
+  padding: 12px;
+  line-height: 1.35;
+}
+
+.circle-cta:hover {
+  background-color: var(--text-dark);
+  color: var(--bg-primary);
+  transform: scale(1.045);
+}
+
+.circle-cta-light {
+  border-color: rgba(245, 241, 233, 0.85);
+  color: var(--bg-primary);
+}
+
+.circle-cta-light:hover {
+  background-color: var(--bg-primary);
+  color: var(--accent-forest);
+  border-color: var(--bg-primary);
+}
+
+/* Editorial underline link hover */
+.ed-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ed-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ed-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Contact stationery ruled textarea */
+.ruled-textarea {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 42px,
+    rgba(37, 40, 32, 0.28) 42px,
+    rgba(37, 40, 32, 0.28) 43px
+  );
+  line-height: 43px;
+  background-attachment: local;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.ruled-textarea:focus {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 42px,
+    rgba(38, 61, 50, 0.72) 42px,
+    rgba(38, 61, 50, 0.72) 43px
+  );
+}
+
+/* Signature hero arch bottom corners */
+.hero-arch {
+  border-bottom-left-radius: clamp(44px, 7.5vw, 118px);
+  border-bottom-right-radius: clamp(44px, 7.5vw, 118px);
+}
+
+/* Navigation panel smooth expansion */
+.nav-drawer-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-drawer-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.nav-drawer-inner {
+  overflow: hidden;
+}
+
+/* Image reveal clip-path utility */
+.clip-reveal {
+  clip-path: inset(0 0 0 0 round 16px);
+  will-change: clip-path, transform;
+}
+
+/* Lenis smooth scroll baseline */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 1.5px solid var(--accent-forest);
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track-slow {
+    animation: none;
+  }
+  .circle-cta,
+  .ed-link::after,
+  .nav-drawer-panel {
+    transition: none;
+  }
+}
