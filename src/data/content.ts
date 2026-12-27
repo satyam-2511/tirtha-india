@@ -139,9 +139,9 @@ export const FLOATING_COLLAGE = [
 
 export const NAV_ITEMS = [
   { num: '01.', label: 'Home', to: '/' },
-  { num: '02.', label: 'Destinations', to: '/destinations' },
+  { num: '02.', label: 'Our Philosophy', to: '/#philosophy' },
   { num: '03.', label: 'Experiences', to: '/#experiences' },
-  { num: '04.', label: 'Our Philosophy', to: '/#philosophy' },
+  { num: '04.', label: 'Destinations', to: '/destinations' },
   { num: '05.', label: 'Journal', to: '/#journal' },
   { num: '06.', label: 'Contact', to: '/#contact' },
 ]

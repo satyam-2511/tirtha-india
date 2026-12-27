@@ -3,12 +3,14 @@ import { useEffect, useRef, useState } from 'react'
 export function CustomCursor() {
   const pillRef = useRef<HTMLDivElement>(null)
   const [label, setLabel] = useState<string | null>(null)
-  const [enabled, setEnabled] = useState(false)
+  const [enabled] = useState(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      : false
+  )
 
   useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
-    setEnabled(mq.matches)
-    if (!mq.matches) return
+    if (!enabled) return
 
     let mouseX = -100
     let mouseY = -100
@@ -43,7 +45,7 @@ export function CustomCursor() {
       document.removeEventListener('mouseleave', onLeave)
       cancelAnimationFrame(rafId)
     }
-  }, [])
+  }, [enabled])
 
   if (!enabled) return null
 

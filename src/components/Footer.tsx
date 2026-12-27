@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { DESTINATIONS, EXPERIENCES } from '../data/content'
+import { CONTACT_CONFIG, getMailtoUrl, getTelUrl, getWhatsAppUrl } from '../config/contact'
+
+const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer() {
   return (
-    <footer className="bg-[#21221D] text-[#F5F1E9] pt-20 md:pt-24 pb-12 px-6 md:px-12 lg:px-16">
+    <footer className="bg-[#21221D] text-[#F5F1E9] pt-20 md:pt-24 pb-24 sm:pb-12 px-6 md:px-12 lg:px-16">
       <div className="max-w-[1340px] mx-auto">
         {/* Top Monumental Display Statement (echoing Kim Gordon footer composition) */}
         <div className="mb-16 md:mb-20">
@@ -45,9 +48,9 @@ export function Footer() {
             <ul className="space-y-2.5 list-none m-0 p-0">
               {[
                 { label: 'Home', to: '/' },
-                { label: 'Destinations', to: '/destinations' },
+                { label: 'Our Philosophy', to: '/#philosophy' },
                 { label: 'Experiences', to: '/#experiences' },
-                { label: 'Philosophy', to: '/#philosophy' },
+                { label: 'Destinations', to: '/destinations' },
                 { label: 'Journal', to: '/#journal' },
                 { label: 'Contact', to: '/#contact' },
               ].map((link) => (
@@ -112,12 +115,13 @@ export function Footer() {
             <ul className="space-y-2.5 list-none m-0 p-0 mb-6">
               <li>
                 <a
-                  href="https://instagram.com"
+                  href={CONTACT_CONFIG.instagramUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
+                  aria-label={`Instagram (${CONTACT_CONFIG.instagramHandle})`}
                   className="font-serif-ed font-light text-[16px] tracking-[0.06em] text-[#F5F1E9]/82 hover:text-[#D2BFA4] transition-colors no-underline"
                 >
-                  Instagram
+                  Instagram ({CONTACT_CONFIG.instagramHandle})
                 </a>
               </li>
               <li>
@@ -144,20 +148,38 @@ export function Footer() {
             <div className="space-y-1.5 font-serif-ed font-light text-[15px] tracking-[0.04em] text-[#F5F1E9]/76">
               <p>
                 <a
-                  href="mailto:namaste@tirthaindia.com"
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="hover:text-[#D2BFA4] transition-colors no-underline"
                 >
-                  namaste@tirthaindia.com
+                  WhatsApp: {CONTACT_CONFIG.whatsappDisplay}
                 </a>
               </p>
-              <p>Rishikesh · New Delhi</p>
+              <p>
+                <a
+                  href={getTelUrl()}
+                  className="hover:text-[#D2BFA4] transition-colors no-underline"
+                >
+                  {CONTACT_CONFIG.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                <a
+                  href={getMailtoUrl()}
+                  className="hover:text-[#D2BFA4] transition-colors no-underline break-all"
+                >
+                  {CONTACT_CONFIG.email}
+                </a>
+              </p>
+              <p className="pt-1">Rishikesh · New Delhi</p>
             </div>
           </div>
         </div>
 
         {/* Bottom Legal */}
-        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans-ed text-[11px] tracking-[0.2em] uppercase text-[#F5F1E9]/55">
-          <p>© TIRTHA INDIA {new Date().getFullYear()} — ALL RIGHTS RESERVED</p>
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:pr-20 font-sans-ed text-[11px] tracking-[0.2em] uppercase text-[#F5F1E9]/55">
+          <p>© TIRTHA INDIA {CURRENT_YEAR} — ALL RIGHTS RESERVED</p>
           <p>Travel · Yoga · Living Heritage</p>
         </div>
       </div>
